@@ -18,6 +18,15 @@ já vêm pré-preenchidas — revise antes de iniciar o app pela primeira vez.
 | `CACHE_REDIS_ENABLED`    | `false` por padrão — a Evolution API funciona sem Redis, ele só acelera cache |
 | `SERVER_URL`             | Já vem como `{DOMAIN}` — preenchido automaticamente com a URL pública do app assim que você escolhe o subdomínio |
 
+Duas variáveis não precisam ser definidas: o comando de start do template usa
+um valor padrão quando elas não existem, e uma variável de ambiente com o mesmo
+nome tem prioridade.
+
+| Variável                      | Padrão | Descrição                                                        |
+| ----------------------------- | ------ | ---------------------------------------------------------------- |
+| `DATABASE_SAVE_DATA_INSTANCE` | `true` | Guarda a sessão do WhatsApp no Postgres. Sem ela (e sem Redis), criar uma instância falha com `Cannot read properties of undefined (reading 'state')` |
+| `SERVER_PORT`                 | `80`   | Porta em que a API escuta; o app só recebe tráfego na 80        |
+
 ## 2. Primeira inicialização
 
 No primeiro start, o app aplica as migrations do Prisma no banco Postgres
